@@ -1,0 +1,121 @@
+.customer-sidebar {
+  width: 260px;
+  min-height: 100vh;
+  background: #101f3c;
+  color: #ffffff;
+  padding: 30px 20px;
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+}
+
+.customer-sidebar-logo {
+  margin-bottom: 40px;
+}
+
+.customer-sidebar-logo h2 {
+  font-size: 25px;
+  font-weight: 800;
+  color: #ffffff;
+}
+
+.customer-sidebar-logo span {
+  color: #18b6a4;
+}
+
+.customer-sidebar-profile {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 18px 10px;
+  margin-bottom: 30px;
+  background: rgba(255, 255, 255, 0.08);
+  border-radius: 12px;
+}
+
+.customer-profile-avatar {
+  width: 42px;
+  height: 42px;
+  background: #18b6a4;
+  color: #ffffff;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 18px;
+}
+
+.customer-sidebar-profile h3 {
+  font-size: 14px;
+  margin-bottom: 5px;
+}
+
+.customer-sidebar-profile p {
+  font-size: 12px;
+  color: #b9c4d6;
+}
+
+.customer-sidebar-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.customer-sidebar-nav a,
+.customer-sidebar-bottom a {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 12px;
+  color: #cbd5e1;
+  text-decoration: none;
+  font-size: 14px;
+  border-radius: 9px;
+  transition: 0.3s ease;
+}
+
+.customer-sidebar-nav a span,
+.customer-sidebar-bottom a span {
+  font-size: 19px;
+}
+
+.customer-sidebar-nav a:hover,
+.customer-sidebar-bottom a:hover {
+  background: rgba(255, 255, 255, 0.1);
+  color: #ffffff;
+}
+
+.customer-sidebar-nav a.active {
+  background: #18b6a4;
+  color: #ffffff;
+  font-weight: 600;
+}
+
+.customer-sidebar-bottom {
+  margin-top: auto;
+  padding-top: 30px;
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.customer-sidebar-bottom a {
+  color: #ff9b54;
+}
+
+@media (max-width: 768px) {
+  .customer-sidebar {
+    width: 100%;
+    min-height: auto;
+    padding: 20px;
+  }
+
+  .customer-sidebar-nav {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .customer-sidebar-bottom {
+    margin-top: 15px;
+    padding-top: 10px;
+  }
+}

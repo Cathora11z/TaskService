@@ -1,8 +1,27 @@
 import React, { useState } from "react";
+import { useLocation } from "react-router-dom";
+import Login from "./pages/login"
+import Register from "./pages/register";
+import ForgotPassword from "./pages/forgotPassword";
+import CustomerDashboard from "./pages/CustomerDashboard";
+import ProviderDashboard from "./pages/ProviderDashboard";
+import MyServices from "./pages/MyServices";
+import ProviderBookings from "./pages/ProviderBookings";
+import ProviderReviews from "./pages/ProviderReviews";
+import ProviderPortfolio from "./pages/ProviderPortfolio";
+import CustomerBookings from "./pages/CustomerBookings";
+import CustomerProfile from "./pages/CustomerProfile";
+import SavedProviders from "./pages/SavedProviders";
+import CustomerMessages from "./pages/CustomerMessages";
+import CustomerSettings from "./pages/CustomerSettings";
+import ExploreServices from "./pages/ExploreServices";
+import { Link } from "react-router-dom";
 import "./App.css";
 
 import logo from "./assets/logo.png";
 import workers from "./assets/workers.png";
+import ProviderSettings from "./pages/ProviderSettings";
+
 
 const services = [
   {
@@ -98,10 +117,63 @@ function App() {
   const [selectedService, setSelectedService] = useState("");
   const [location, setLocation] = useState("");
   const [searchResults, setSearchResults] = useState(false);
+  const Location = useLocation();
+
+  if(Location.pathname ==="/login") {
+      return <Login/>;
+    }
+
+    if (Location.pathname === "/register") {
+      return <Register/>;
+    }
+    if (Location.pathname === "/forgot-password") {
+      return <ForgotPassword/>;
+    }
+    if(Location.pathname === "/customer-dashboard") {
+      return <CustomerDashboard/>;
+    }
+    if (Location.pathname === "/provider-dashboard") {
+      return<ProviderDashboard/>;
+    }
+    if(Location.pathname === "/my-services") {
+      return <MyServices/>;
+    }
+    if(Location.pathname === "/provider-bookings") {
+      return <ProviderBookings/>;
+    }
+    if(Location.pathname === "/provider-reviews") {
+      return <ProviderReviews/>;
+    }
+    if(Location.pathname === "/provider-portfolio") {
+      return <ProviderPortfolio/>;
+    }
+    if(Location.pathname === "/provider-settings") {
+      return <ProviderSettings/>;
+    }
+    if(Location.pathname === "/customer-bookings") {
+      return <CustomerBookings/>;
+    }
+    if (Location.pathname === "/customer-profile") {
+      return <CustomerProfile />;
+    }
+    if (Location.pathname === "/saved-providers") {
+       return <SavedProviders />;
+    }
+
+    if (Location.pathname === "/customer-messages") {
+  return <CustomerMessages />;
+}
+if (Location.pathname === "/customer-settings") {
+  return <CustomerSettings />;
+}
+if (Location.pathname === "/explore-services") {
+  return <ExploreServices />;
+}
 
   const handleSearch = (event) => {
     event.preventDefault();
     setSearchResults(true);
+
 
     const serviceSection = document.getElementById("services");
 
