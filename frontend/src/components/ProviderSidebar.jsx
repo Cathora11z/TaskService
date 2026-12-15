@@ -1,9 +1,36 @@
 
 import React from "react";
-import { NavLink, Link } from "react-router-dom";
+import { NavLink } from "react-router-dom";
 import "./ProviderSidebar.css";
 
 function ProviderSidebar() {
+  // Get logged-in provider details
+  const savedUser = JSON.parse(localStorage.getItem("user") || "null");
+  const savedProfile = JSON.parse(
+    localStorage.getItem("providerProfile") || "null"
+  );
+
+  const provider = {
+    ...savedUser,
+    ...savedProfile
+  };
+
+  const providerName =
+    provider?.full_name ||
+    provider?.fullName ||
+    provider?.name ||
+    "Service Provider";
+
+  const providerInitial = providerName.charAt(0).toUpperCase();
+
+  const profileImage =
+    provider?.profile_image ||
+    provider?.profileImage ||
+    provider?.profile_picture ||
+    provider?.image_url ||
+    provider?.avatar ||
+    provider?.photo;
+
   return (
     <aside className="provider-sidebar">
 
@@ -12,11 +39,24 @@ function ProviderSidebar() {
       </div>
 
       <div className="provider-sidebar-profile">
-        <div className="provider-avatar">P</div>
+
+        {profileImage ? (
+          <img
+            src={profileImage}
+            alt={providerName}
+            className="provider-avatar"
+          />
+        ) : (
+          <div className="provider-avatar">
+            {providerInitial}
+          </div>
+        )}
+
         <div>
-          <h3>Service Provider</h3>
+          <h3>{providerName}</h3>
           <p>Professional Account</p>
         </div>
+
       </div>
 
       <nav className="provider-nav">
@@ -29,9 +69,12 @@ function ProviderSidebar() {
           <span>⌂</span> Dashboard
         </NavLink>
 
-        <Link to="/provider-dashboard#profile">
+        <NavLink
+          to="/provider-profile"
+          className={({ isActive }) => isActive ? "active" : ""}
+        >
           <span>♙</span> My Profile
-        </Link>
+        </NavLink>
 
         <NavLink
           to="/my-services"
@@ -62,6 +105,13 @@ function ProviderSidebar() {
         </NavLink>
 
         <NavLink
+          to="/provider-messages"
+          className={({ isActive }) => isActive ? "active" : ""}
+        >
+          <span>✉</span> Messages
+        </NavLink>
+
+        <NavLink
           to="/provider-settings"
           className={({ isActive }) => isActive ? "active" : ""}
         >
@@ -69,12 +119,6 @@ function ProviderSidebar() {
         </NavLink>
 
       </nav>
-
-      <div className="provider-sidebar-bottom">
-        <Link to="/login">
-          <span>↪</span> Logout
-        </Link>
-      </div>
 
     </aside>
   );

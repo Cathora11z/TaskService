@@ -1,8 +1,12 @@
+
 import React, { useState } from "react";
+import { useNavigate } from "react-router-dom";
 import ProviderSidebar from "../components/ProviderSidebar";
 import "./ProviderSettings.css";
 
 function ProviderSettings() {
+  const navigate = useNavigate();
+
   const [notifications, setNotifications] = useState({
     bookings: true,
     reviews: true,
@@ -53,6 +57,20 @@ function ProviderSettings() {
 
   const saveNotifications = () => {
     alert("Notification preferences saved for this session.");
+  };
+
+  const handleLogout = () => {
+    const confirmLogout = window.confirm(
+      "Are you sure you want to log out of your provider account?"
+    );
+
+    if (!confirmLogout) return;
+
+    localStorage.removeItem("user");
+    localStorage.removeItem("token");
+    localStorage.removeItem("authToken");
+
+    navigate("/login", { replace: true });
   };
 
   return (
@@ -170,7 +188,28 @@ function ProviderSettings() {
             Your TaskService provider account settings and personal information
             can be managed here.
           </p>
-          <span>Account deletion will require additional confirmation and backend security.</span>
+          <span>
+            Account deletion will require additional confirmation and backend security.
+          </span>
+        </section>
+
+        {/* Logout Section */}
+        <section className="provider-settings-card provider-logout-section">
+          <div>
+            <h2>Logout</h2>
+            <p>
+              Ready to leave your provider account? Log out securely from
+              TaskService.
+            </p>
+          </div>
+
+          <button
+            type="button"
+            className="provider-logout-btn"
+            onClick={handleLogout}
+          >
+            ↪ Logout
+          </button>
         </section>
 
         <footer className="provider-settings-footer">

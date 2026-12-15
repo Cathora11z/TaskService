@@ -193,3 +193,33 @@
     width: 100%;
   }
 }
+
+/* LOGOUT SECTION */
+
+.customer-settings-card > button {
+  padding: 12px 24px;
+  border: none;
+  border-radius: 7px;
+  background: #087f82;
+  color: #ffffff;
+  font-family: "Poppins", sans-serif;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.3s ease;
+}
+
+.customer-settings-card > button:hover {
+  background: #06696b;
+}
+
+/* DELETE ACCOUNT BUTTON */
+
+.customer-account-danger .customer-settings-option:last-child button {
+  border-color: #d9534f;
+  color: #d9534f;
+}
+
+.customer-account-danger .customer-settings-option:last-child button:hover {
+  background: #fff0ef;
+}

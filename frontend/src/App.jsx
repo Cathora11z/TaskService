@@ -1,27 +1,36 @@
 import React, { useState } from "react";
-import { useLocation } from "react-router-dom";
-import Login from "./pages/login"
+import { useLocation, useNavigate } from "react-router-dom";
+
+import Login from "./pages/login";
 import Register from "./pages/register";
 import ForgotPassword from "./pages/forgotPassword";
+
+import AdminDashboard from "./pages/AdminDashboard";
+
 import CustomerDashboard from "./pages/CustomerDashboard";
 import ProviderDashboard from "./pages/ProviderDashboard";
+import ProviderProfile from "./pages/ProviderProfile";
 import MyServices from "./pages/MyServices";
 import ProviderBookings from "./pages/ProviderBookings";
 import ProviderReviews from "./pages/ProviderReviews";
 import ProviderPortfolio from "./pages/ProviderPortfolio";
+import ProviderMessages from "./pages/ProviderMessages";
+import ProviderSettings from "./pages/ProviderSettings";
+
 import CustomerBookings from "./pages/CustomerBookings";
 import CustomerProfile from "./pages/CustomerProfile";
 import SavedProviders from "./pages/SavedProviders";
 import CustomerMessages from "./pages/CustomerMessages";
 import CustomerSettings from "./pages/CustomerSettings";
+
 import ExploreServices from "./pages/ExploreServices";
-import { Link } from "react-router-dom";
+import PublicProviderProfile from "./pages/PublicProviderProfile";
+import PublicExploreServices from "./pages/PublicExploreServices";
+
 import "./App.css";
 
 import logo from "./assets/logo.png";
 import workers from "./assets/workers.png";
-import ProviderSettings from "./pages/ProviderSettings";
-
 
 const services = [
   {
@@ -117,70 +126,133 @@ function App() {
   const [selectedService, setSelectedService] = useState("");
   const [location, setLocation] = useState("");
   const [searchResults, setSearchResults] = useState(false);
+
   const Location = useLocation();
+  const navigate = useNavigate();
 
-  if(Location.pathname ==="/login") {
-      return <Login/>;
-    }
+  // ADMIN PAGE
 
-    if (Location.pathname === "/register") {
-      return <Register/>;
-    }
-    if (Location.pathname === "/forgot-password") {
-      return <ForgotPassword/>;
-    }
-    if(Location.pathname === "/customer-dashboard") {
-      return <CustomerDashboard/>;
-    }
-    if (Location.pathname === "/provider-dashboard") {
-      return<ProviderDashboard/>;
-    }
-    if(Location.pathname === "/my-services") {
-      return <MyServices/>;
-    }
-    if(Location.pathname === "/provider-bookings") {
-      return <ProviderBookings/>;
-    }
-    if(Location.pathname === "/provider-reviews") {
-      return <ProviderReviews/>;
-    }
-    if(Location.pathname === "/provider-portfolio") {
-      return <ProviderPortfolio/>;
-    }
-    if(Location.pathname === "/provider-settings") {
-      return <ProviderSettings/>;
-    }
-    if(Location.pathname === "/customer-bookings") {
-      return <CustomerBookings/>;
-    }
-    if (Location.pathname === "/customer-profile") {
-      return <CustomerProfile />;
-    }
-    if (Location.pathname === "/saved-providers") {
-       return <SavedProviders />;
-    }
+  if (Location.pathname === "/admin-dashboard") {
+    return <AdminDashboard />;
+  }
 
-    if (Location.pathname === "/customer-messages") {
-  return <CustomerMessages />;
-}
-if (Location.pathname === "/customer-settings") {
-  return <CustomerSettings />;
-}
-if (Location.pathname === "/explore-services") {
-  return <ExploreServices />;
-}
+  // AUTHENTICATION PAGES
+
+  if (Location.pathname === "/login") {
+    return <Login />;
+  }
+
+  if (Location.pathname === "/register") {
+    return <Register />;
+  }
+
+  if (Location.pathname === "/forgot-password") {
+    return <ForgotPassword />;
+  }
+
+  // CUSTOMER PAGES
+
+  if (Location.pathname === "/customer-dashboard") {
+    return <CustomerDashboard />;
+  }
+
+  if (Location.pathname === "/customer-profile") {
+    return <CustomerProfile />;
+  }
+
+  if (Location.pathname === "/customer-bookings") {
+    return <CustomerBookings />;
+  }
+
+  if (Location.pathname === "/saved-providers") {
+    return <SavedProviders />;
+  }
+
+  if (Location.pathname === "/customer-messages") {
+    return <CustomerMessages />;
+  }
+
+  if (Location.pathname === "/customer-settings") {
+    return <CustomerSettings />;
+  }
+
+  // PROVIDER PAGES
+
+  if (Location.pathname === "/provider-dashboard") {
+    return <ProviderDashboard />;
+  }
+
+  if (Location.pathname === "/provider-profile") {
+    return <ProviderProfile />;
+  }
+
+  if (Location.pathname === "/my-services") {
+    return <MyServices />;
+  }
+
+  if (Location.pathname === "/provider-bookings") {
+    return <ProviderBookings />;
+  }
+
+  if (Location.pathname === "/provider-reviews") {
+    return <ProviderReviews />;
+  }
+
+  if (Location.pathname === "/provider-portfolio") {
+    return <ProviderPortfolio />;
+  }
+
+  if (Location.pathname === "/provider-settings") {
+    return <ProviderSettings />;
+  }
+
+  if (Location.pathname === "/provider-messages") {
+    return <ProviderMessages />;
+  }
+
+  // EXPLORE SERVICES PAGE
+
+  if (Location.pathname === "/customer-explore-services") {
+    return <ExploreServices />;
+  }
+
+  if (Location.pathname === "/explore-services") {
+    return <PublicExploreServices />;
+  }
+
+  // PUBLIC PROVIDER PROFILE ROUTE
+
+  if (Location.pathname.startsWith("/provider/")) {
+    return <PublicProviderProfile />;
+  }
+
+  // HOMEPAGE SEARCH
 
   const handleSearch = (event) => {
     event.preventDefault();
+
     setSearchResults(true);
 
+    const searchParams = new URLSearchParams();
 
-    const serviceSection = document.getElementById("services");
-
-    if (serviceSection) {
-      serviceSection.scrollIntoView({ behavior: "smooth" });
+    if (selectedService.trim()) {
+      searchParams.set("service", selectedService.trim());
     }
+
+    if (location.trim()) {
+      searchParams.set("location", location.trim());
+    }
+
+    const queryString = searchParams.toString();
+
+    navigate(
+      queryString
+        ? `/explore-services?${queryString}`
+        : "/explore-services"
+    );
   };
+
+  // HOMEPAGE SERVICE FILTER
 
   const filteredServices = services.filter((service) => {
     return (
@@ -197,6 +269,7 @@ if (Location.pathname === "/explore-services") {
       <header className="top-nav">
         <a href="#home" className="brand">
           <img src={logo} alt="TaskService Logo" />
+
           <span className="brand-name">
             Task<span>Service</span>
           </span>
@@ -206,15 +279,25 @@ if (Location.pathname === "/explore-services") {
           <a className="active-link" href="#home">
             Home
           </a>
-          <a href="#services">Explore Services</a>
-          <a href="#about">About Us</a>
-          <a href="#provider">Become a Provider</a>
+
+          <a href="/#services">
+            Explore Services
+          </a>
+
+          <a href="#about">
+            About Us
+          </a>
+
+          <a href="#provider">
+            Become a Provider
+          </a>
         </nav>
 
         <div className="nav-actions">
           <a href="/login" className="login-btn">
             Login
           </a>
+
           <a href="/register" className="register-btn">
             Get Started
           </a>
@@ -254,8 +337,11 @@ if (Location.pathname === "/explore-services") {
           </p>
 
           <form className="search-box" onSubmit={handleSearch}>
+
             <div className="search-field">
-              <label htmlFor="service">What service do you need?</label>
+              <label htmlFor="service">
+                What service do you need?
+              </label>
 
               <select
                 id="service"
@@ -277,7 +363,9 @@ if (Location.pathname === "/explore-services") {
             <div className="search-divider"></div>
 
             <div className="search-field">
-              <label htmlFor="location">Where do you need it?</label>
+              <label htmlFor="location">
+                Where do you need it?
+              </label>
 
               <input
                 id="location"
@@ -291,6 +379,7 @@ if (Location.pathname === "/explore-services") {
             <button type="submit" className="search-btn">
               Find Services <span>→</span>
             </button>
+
           </form>
 
           <div className="hero-note">
@@ -306,7 +395,9 @@ if (Location.pathname === "/explore-services") {
       <section className="services-section" id="services">
 
         <div className="section-heading">
-          <span className="section-label">WHAT YOU NEED, ALL IN ONE PLACE</span>
+          <span className="section-label">
+            WHAT YOU NEED, ALL IN ONE PLACE
+          </span>
 
           <h2>Explore Our Services</h2>
 
@@ -323,24 +414,35 @@ if (Location.pathname === "/explore-services") {
         )}
 
         <div className="services-grid">
+
           {filteredServices.map((service, index) => (
             <article className="service-card" key={index}>
+
               <div className="service-image">
                 <img src={service.image} alt={service.name} />
               </div>
 
               <div className="service-info">
                 <h3>{service.name}</h3>
+
                 <p>{service.description}</p>
-                <a href="/services" className="service-link">
+
+                <a
+                  href={`/explore-services?service=${encodeURIComponent(
+                    service.name
+                  )}`}
+                  className="service-link"
+                >
                   Explore Service <span>→</span>
                 </a>
               </div>
+
             </article>
           ))}
+
         </div>
 
-        <a href="/services" className="all-services-btn">
+        <a href="/explore-services" className="all-services-btn">
           Explore All Services <span>→</span>
         </a>
 
@@ -351,7 +453,9 @@ if (Location.pathname === "/explore-services") {
       <section className="about-section" id="about">
 
         <div className="about-heading">
-          <span className="section-label">WHY TASKSERVICE?</span>
+          <span className="section-label">
+            WHY TASKSERVICE?
+          </span>
 
           <h2>Making Everyday Life Easier</h2>
 
@@ -363,15 +467,21 @@ if (Location.pathname === "/explore-services") {
         </div>
 
         <div className="benefits-grid">
+
           {benefits.map((benefit, index) => (
             <div className="benefit-card" key={index}>
-              <div className="benefit-icon">{benefit.icon}</div>
+
+              <div className="benefit-icon">
+                {benefit.icon}
+              </div>
 
               <h3>{benefit.title}</h3>
 
               <p>{benefit.description}</p>
+
             </div>
           ))}
+
         </div>
 
       </section>
@@ -381,7 +491,9 @@ if (Location.pathname === "/explore-services") {
       <section className="provider-section" id="provider">
 
         <div className="provider-content">
-          <span className="provider-label">GROW YOUR SERVICE BUSINESS</span>
+          <span className="provider-label">
+            GROW YOUR SERVICE BUSINESS
+          </span>
 
           <h2>
             Are You a Skilled
@@ -401,9 +513,9 @@ if (Location.pathname === "/explore-services") {
 
         <div className="provider-decoration">
           <img
-            src = {workers}
-            alt= "TaskService service professionals"
-            />
+            src={workers}
+            alt="TaskService service professionals"
+          />
         </div>
 
       </section>
@@ -417,6 +529,7 @@ if (Location.pathname === "/explore-services") {
           <div className="footer-brand">
             <a href="#home" className="footer-logo">
               <img src={logo} alt="TaskService Logo" />
+
               <span>
                 Task<span>Service</span>
               </span>
@@ -430,14 +543,16 @@ if (Location.pathname === "/explore-services") {
 
           <div className="footer-column">
             <h3>Quick Links</h3>
+
             <a href="#home">Home</a>
-            <a href="#services">Explore Services</a>
+            <a href="/explore-services">Explore Services</a>
             <a href="#about">About Us</a>
             <a href="#provider">Become a Provider</a>
           </div>
 
           <div className="footer-column">
             <h3>Support</h3>
+
             <a href="/contact">Contact Us</a>
             <a href="/help">Help Centre</a>
             <a href="/terms">Terms of Service</a>
@@ -446,9 +561,10 @@ if (Location.pathname === "/explore-services") {
 
           <div className="footer-column">
             <h3>Get Started</h3>
+
             <a href="/login">Login</a>
             <a href="/register">Create an Account</a>
-            <a href="/services">Find a Service</a>
+            <a href="/explore-services">Find a Service</a>
           </div>
 
         </div>

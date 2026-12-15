@@ -1,15 +1,78 @@
 import React, { useState } from "react";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import "./register.css";
 
 function Register() {
+  const navigate = useNavigate();
+
   const [showPassword, setShowPassword] = useState(false);
   const [showConfirmPassword, setShowConfirmPassword] = useState(false);
   const [accountType, setAccountType] = useState("customer");
 
-  const handleRegister = (event) => {
+  const [formData, setFormData] = useState({
+    full_name: "",
+    email: "",
+    phone: "",
+    password: "",
+    confirmPassword: "",
+  });
+
+  const [message, setMessage] = useState("");
+  const [loading, setLoading] = useState(false);
+
+  const handleChange = (event) => {
+    setFormData({
+      ...formData,
+      [event.target.name]: event.target.value,
+    });
+  };
+
+  const handleRegister = async (event) => {
     event.preventDefault();
-    alert("Registration will be connected to the backend soon.");
+    setMessage("");
+
+    if (formData.password !== formData.confirmPassword) {
+      setMessage("Passwords do not match.");
+      return;
+    }
+
+    setLoading(true);
+
+    try {
+      const response = await fetch(
+        "http://localhost:5000/api/users/register",
+        {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+          },
+          body: JSON.stringify({
+            full_name: formData.full_name,
+            email: formData.email,
+            phone: formData.phone,
+            password: formData.password,
+            role: accountType,
+          }),
+        }
+      );
+
+      const data = await response.json();
+
+      if (!response.ok) {
+        throw new Error(data.message || "Registration failed.");
+      }
+
+      setMessage("Registration successful! You can now log in.");
+
+      setTimeout(() => {
+        navigate("/login");
+      }, 1500);
+
+    } catch (error) {
+      setMessage(error.message || "Unable to connect to the server.");
+    } finally {
+      setLoading(false);
+    }
   };
 
   return (
@@ -41,7 +104,10 @@ function Register() {
             <input
               type="text"
               id="fullName"
+              name="full_name"
               placeholder="Enter your full name"
+              value={formData.full_name}
+              onChange={handleChange}
               required
             />
           </div>
@@ -51,7 +117,10 @@ function Register() {
             <input
               type="email"
               id="registerEmail"
+              name="email"
               placeholder="Enter your email address"
+              value={formData.email}
+              onChange={handleChange}
               required
             />
           </div>
@@ -61,7 +130,10 @@ function Register() {
             <input
               type="tel"
               id="phone"
+              name="phone"
               placeholder="Enter your phone number"
+              value={formData.phone}
+              onChange={handleChange}
               required
             />
           </div>
@@ -109,8 +181,11 @@ function Register() {
               <input
                 type={showPassword ? "text" : "password"}
                 id="registerPassword"
+                name="password"
                 placeholder="Create a password"
                 minLength="8"
+                value={formData.password}
+                onChange={handleChange}
                 required
               />
 
@@ -134,8 +209,11 @@ function Register() {
               <input
                 type={showConfirmPassword ? "text" : "password"}
                 id="confirmPassword"
+                name="confirmPassword"
                 placeholder="Enter your password again"
                 minLength="8"
+                value={formData.confirmPassword}
+                onChange={handleChange}
                 required
               />
 
@@ -158,8 +236,19 @@ function Register() {
             </span>
           </label>
 
-          <button type="submit" className="register-submit">
-            Create My Account <span>→</span>
+          {message && (
+            <p role="alert" className="register-message">
+              {message}
+            </p>
+          )}
+
+          <button
+            type="submit"
+            className="register-submit"
+            disabled={loading}
+          >
+            {loading ? "Creating Account..." : "Create My Account"}
+            {!loading && <span>→</span>}
           </button>
 
         </form>

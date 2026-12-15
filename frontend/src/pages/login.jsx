@@ -1,10 +1,67 @@
-
 import React, { useState } from "react";
 import "./login.css";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 
 function Login() {
+  const navigate = useNavigate();
+
   const [showPassword, setShowPassword] = useState(false);
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
+  const [message, setMessage] = useState("");
+  const [loading, setLoading] = useState(false);
+
+  const handleLogin = async (event) => {
+    event.preventDefault();
+    setMessage("");
+    setLoading(true);
+
+    try {
+      const response = await fetch(
+        "http://localhost:5000/api/users/login",
+        {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+          },
+          body: JSON.stringify({
+            email,
+            password,
+          }),
+        }
+      );
+
+      const data = await response.json();
+
+      if (!response.ok) {
+        throw new Error(data.message || "Login failed.");
+      }
+
+      if (!data.token || !data.user) {
+        throw new Error("Login response is missing account details.");
+      }
+
+      localStorage.setItem("token", data.token);
+      localStorage.setItem("user", JSON.stringify(data.user));
+
+      setMessage("Login successful!");
+
+      // ROLE-BASED DASHBOARD REDIRECTION
+
+      if (data.user.role === "admin") {
+        navigate("/admin-dashboard");
+      } else if (data.user.role === "provider") {
+        navigate("/provider-dashboard");
+      } else {
+        navigate("/customer-dashboard");
+      }
+
+    } catch (error) {
+      setMessage(error.message || "Unable to connect to the server.");
+    } finally {
+      setLoading(false);
+    }
+  };
 
   return (
     <div className="login-page">
@@ -54,7 +111,7 @@ function Login() {
 
           <form
             className="login-form"
-            onSubmit={(event) => event.preventDefault()}
+            onSubmit={handleLogin}
           >
 
             <label htmlFor="email">
@@ -65,6 +122,8 @@ function Login() {
               type="email"
               id="email"
               placeholder="Enter your email"
+              value={email}
+              onChange={(event) => setEmail(event.target.value)}
               required
             />
 
@@ -78,6 +137,8 @@ function Login() {
                 type={showPassword ? "text" : "password"}
                 id="password"
                 placeholder="Enter your password"
+                value={password}
+                onChange={(event) => setPassword(event.target.value)}
                 required
               />
 
@@ -103,11 +164,18 @@ function Login() {
 
             </div>
 
+            {message && (
+              <p role="alert" className="login-message">
+                {message}
+              </p>
+            )}
+
             <button
               type="submit"
               className="login-button"
+              disabled={loading}
             >
-              Log In
+              {loading ? "Logging in..." : "Log In"}
             </button>
 
           </form>
@@ -115,9 +183,9 @@ function Login() {
           <p className="login-register">
             Don't have an account?
             {" "}
-            <a href="/register">
+            <Link to="/register">
               Create account
-            </a>
+            </Link>
           </p>
 
         </div>

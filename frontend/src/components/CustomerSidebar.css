@@ -49,11 +49,13 @@
 .customer-sidebar-profile h3 {
   font-size: 14px;
   margin-bottom: 5px;
+  color: #ffffff
 }
 
 .customer-sidebar-profile p {
   font-size: 12px;
   color: #b9c4d6;
+  margin: 0;
 }
 
 .customer-sidebar-nav {

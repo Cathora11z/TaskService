@@ -1,3 +1,4 @@
+
 .provider-settings-layout {
   display: flex;
   align-items: flex-start;
@@ -136,6 +137,39 @@
   font-size: 12px;
 }
 
+/* Logout Section */
+.provider-logout-section {
+  border-left: 4px solid #dc5252;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+}
+
+.provider-logout-section p {
+  color: #718096;
+  font-size: 13px;
+  line-height: 1.7;
+  margin-top: 10px;
+}
+
+.provider-logout-btn {
+  padding: 12px 23px;
+  border: none;
+  border-radius: 7px;
+  background: #dc5252;
+  color: #ffffff;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: 0.3s ease;
+}
+
+.provider-logout-btn:hover {
+  background: #bd3636;
+}
+
 .provider-settings-footer {
   margin-top: 35px;
   text-align: center;
@@ -154,5 +188,10 @@
 
   .provider-settings-card {
     padding: 20px;
+  }
+
+  .provider-logout-section {
+    align-items: flex-start;
+    flex-direction: column;
   }
 }
