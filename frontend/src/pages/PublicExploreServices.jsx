@@ -51,7 +51,7 @@ function PublicExploreServices() {
         setError("");
 
         const response = await fetch(
-          "http://localhost:5000/api/services"
+          `${import.meta.env.VITE_API_URL}/api/services`
         );
 
         if (!response.ok) {
