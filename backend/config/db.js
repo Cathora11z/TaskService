@@ -10,10 +10,11 @@ const db = mysql.createConnection({
 
 db.connect((error) => {
     if (error) {
-        console.error("Database connection failed:", error.message);
+        console.error("Database connection failed:");
+        console.error("Error code:", error.code);
+        console.error("Error message:", error.message);
     } else {
         console.log("TaskService database connected successfully!");
     }
 });
-
 module.exports = db;
